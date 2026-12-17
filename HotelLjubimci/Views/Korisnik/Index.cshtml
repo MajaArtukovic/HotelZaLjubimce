@@ -1,0 +1,82 @@
+﻿@model IEnumerable<HotelLjubimci.Models.KorisnikListaViewModel>
+
+@{
+    ViewData["Title"] = "Upravljanje korisnicima";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Upravljanje korisnicima</h2>
+            <p class="text-muted mb-0">
+                Pregled korisničkih naloga u sistemu Paw Stay.
+            </p>
+        </div>
+
+        <a asp-controller="Korisnik"
+           asp-action="Dodaj"
+           class="btn btn-primary">
+            + Dodaj korisnika
+        </a>
+    </div>
+
+    @if (TempData["Poruka"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Poruka"]
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Nema evidentiranih korisnika.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID korisnika</th>
+                        <th>Ime i prezime</th>
+                        <th>Korisničko ime</th>
+                        <th>Uloga</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var korisnik in Model)
+                    {
+                        <tr>
+                            <td>@korisnik.KorisnikID</td>
+                            <td>@korisnik.Ime @korisnik.Prezime</td>
+                            <td>@korisnik.KorisnickoIme</td>
+                            <td>
+                                @if (korisnik.Uloga == "Administrator")
+                                {
+                                    <span class="badge bg-primary">
+                                        Administrator
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        Zaposleni
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-outline-secondary mt-2">
+        Nazad na početnu
+    </a>
+</div>

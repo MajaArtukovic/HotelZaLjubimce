@@ -1,0 +1,125 @@
+﻿@{
+    ViewData["Title"] = "Početna";
+    bool administrator = User.IsInRole("Administrator");
+    string imeKorisnika = User.Identity?.Name ?? "Korisnik";
+}
+
+<section class="dashboard-paw">
+
+    <div class="dashboard-hero">
+        <div class="dashboard-hero-content">
+            <span class="dashboard-label">PAW STAY / RADNI PROSTOR</span>
+
+            <h1>Dobro došli, <span>@imeKorisnika</span></h1>
+
+            <p>
+                Centralno mesto za upravljanje pet hotelom.
+                Pratite ugovore, organizujte smeštaj i vodite evidenciju
+                o poslovanju na jednom mestu.
+            </p>
+
+            <a asp-controller="Ugovor"
+               asp-action="Dodaj"
+               class="dashboard-primary-button">
+                <span class="button-plus">+</span>
+                Kreiraj novi ugovor
+            </a>
+        </div>
+
+        <div class="dashboard-hero-decoration">
+            <div class="decoration-circle decoration-circle-one"></div>
+            <div class="decoration-circle decoration-circle-two"></div>
+
+            <div class="decoration-content">
+                <span class="decoration-line"></span>
+                <span class="decoration-text">BRIGA KOJA SE PAMTI</span>
+                <div class="decoration-paw">P</div>
+                <span class="decoration-caption">Professional Pet Care</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-section-heading">
+        <div>
+            <span class="dashboard-label">ORGANIZACIJA POSLOVANJA</span>
+            <h2>Brzi pristup</h2>
+            <p>Izaberite funkciju kojoj želite da pristupite.</p>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <a asp-controller="Ugovor"
+           asp-action="Index"
+           class="dashboard-card">
+
+            <div class="dashboard-card-top">
+                <div class="dashboard-icon icon-green">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.6"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <path d="M14 2v6h6M8 13h8M8 17h8" />
+                    </svg>
+                </div>
+                <span class="dashboard-arrow">↗</span>
+            </div>
+
+            <h3>Ugovori</h3>
+            <p>Pregled, pretraga, izmena i štampanje postojećih ugovora.</p>
+            <span class="dashboard-card-link">Otvori ugovore</span>
+        </a>
+
+        <a asp-controller="Ugovor"
+           asp-action="Dodaj"
+           class="dashboard-card">
+
+            <div class="dashboard-card-top">
+                <div class="dashboard-icon icon-beige">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.6"
+                         stroke-linecap="round">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                </div>
+                <span class="dashboard-arrow">↗</span>
+            </div>
+
+            <h3>Novi ugovor</h3>
+            <p>Unos novog smeštaja, podataka o ljubimcu i dodatnih usluga.</p>
+            <span class="dashboard-card-link">Kreiraj ugovor</span>
+        </a>
+
+        @if (administrator)
+        {
+            <a asp-controller="Korisnik"
+               asp-action="Index"
+               class="dashboard-card dashboard-admin-card">
+
+                <div class="dashboard-card-top">
+                    <div class="dashboard-icon icon-dark">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.6"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="4" />
+                            <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+                        </svg>
+                    </div>
+                    <span class="dashboard-arrow">↗</span>
+                </div>
+
+                <h3>Korisnici</h3>
+                <p>Upravljanje korisničkim nalozima i pristupnim ulogama.</p>
+                <span class="dashboard-card-link">Upravljanje korisnicima</span>
+                <span class="admin-tag">ADMINISTRACIJA</span>
+            </a>
+        }
+
+    </div>
+
+    <div class="dashboard-footer">
+        <span>PAW STAY</span>
+        <span>Sistem za upravljanje pet hotelom</span>
+    </div>
+
+</section>

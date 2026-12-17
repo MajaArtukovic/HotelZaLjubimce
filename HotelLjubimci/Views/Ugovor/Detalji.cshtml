@@ -1,0 +1,150 @@
+﻿@model HotelLjubimci.Models.UgovorDetaljiViewModel
+
+@{
+    ViewData["Title"] = "Detalji ugovora";
+}
+
+<div class="container mt-4">
+    <h2>Detalji ugovora br. @Model.Ugovor.UgovorID</h2>
+
+    <div class="card mb-3">
+        <div class="card-header">
+            <strong>Podaci o ugovoru</strong>
+        </div>
+        <div class="card-body">
+            <p>
+                <strong>Datum prijema:</strong>
+                @Model.Ugovor.DatumPrijema.ToString("dd.MM.yyyy.")
+            </p>
+
+            <p>
+                <strong>Datum preuzimanja:</strong>
+                @Model.Ugovor.DatumPreuzimanja.ToString("dd.MM.yyyy.")
+            </p>
+
+            <p><strong>Broj dana:</strong> @Model.Ugovor.BrojDana</p>
+
+            <p>
+                <strong>Tip smeštaja:</strong>
+                @Model.TipSmestaja.Naziv
+            </p>
+
+            <p>
+                <strong>Zaposleni:</strong>
+                @Model.Korisnik.Ime @Model.Korisnik.Prezime
+            </p>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header">
+            <strong>Podaci o ljubimcu</strong>
+        </div>
+        <div class="card-body">
+            <p><strong>Ime:</strong> @Model.Ljubimac.Ime</p>
+            <p><strong>Vrsta:</strong> @Model.Ljubimac.Vrsta</p>
+            <p><strong>Rasa:</strong> @Model.Ljubimac.Rasa</p>
+            <p><strong>Pol:</strong> @Model.Ljubimac.Pol</p>
+            <p>
+                <strong>Starost (meseci):</strong>
+                @(Model.Ljubimac.StarostUMesecima?.ToString() ?? "Nije uneto")
+            </p>
+            <p><strong>Napomena:</strong> @Model.Ljubimac.Napomena</p>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header">
+            <strong>Podaci o vlasniku</strong>
+        </div>
+        <div class="card-body">
+            <p>
+                <strong>Ime i prezime:</strong>
+                @Model.Vlasnik.Ime @Model.Vlasnik.Prezime
+            </p>
+            <p><strong>Telefon:</strong> @Model.Vlasnik.Telefon</p>
+            <p><strong>Email:</strong> @Model.Vlasnik.Email</p>
+            <p><strong>Adresa:</strong> @Model.Vlasnik.Adresa</p>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header">
+            <strong>Dodatne usluge</strong>
+        </div>
+        <div class="card-body">
+            @if (!Model.Stavke.Any())
+            {
+                <p>Nisu izabrane dodatne usluge.</p>
+            }
+            else
+            {
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Usluga</th>
+                            <th>Količina</th>
+                            <th>Jedinična cena</th>
+                            <th>Iznos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var stavka in Model.Stavke)
+                        {
+                            <tr>
+                                <td>@stavka.NazivUsluge</td>
+                                <td>@stavka.Kolicina</td>
+                                <td>@stavka.JedinicnaCena.ToString("N2") RSD</td>
+                                <td>@stavka.IznosStavke.ToString("N2") RSD</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header">
+            <strong>Obračun</strong>
+        </div>
+        <div class="card-body">
+            <p>
+                Cena smeštaja:
+                @Model.Ugovor.CenaSmestaja.ToString("N2") RSD
+            </p>
+            <p>
+                Dodatne usluge:
+                @Model.Ugovor.UkupnoDodatneUsluge.ToString("N2") RSD
+            </p>
+            <p>
+                Ukupan iznos:
+                @Model.Ugovor.UkupanIznos.ToString("N2") RSD
+            </p>
+            <p>
+                Popust (@Model.Ugovor.PopustProcenat%):
+                @Model.Ugovor.IznosPopusta.ToString("N2") RSD
+            </p>
+            <h4>
+                Iznos za plaćanje:
+                @Model.Ugovor.IznosZaPlacanje.ToString("N2") RSD
+            </h4>
+        </div>
+    </div>
+
+    <a asp-action="Izmeni"
+       asp-route-id="@Model.Ugovor.UgovorID"
+       class="btn btn-warning">Izmeni ugovor</a>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Nazad na ugovore
+    </a>
+
+    <a asp-action="Stampaj"
+       asp-route-id="@Model.Ugovor.UgovorID"
+       target="_blank"
+       class="btn btn-dark">
+        Štampaj ugovor
+    </a>
+
+</div>

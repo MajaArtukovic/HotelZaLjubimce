@@ -1,0 +1,89 @@
+﻿@model HotelLjubimci.Models.UgovorViewModel
+
+@{
+    ViewData["Title"] = "Izmena ugovora";
+}
+
+<div class="container mt-4">
+    <h2>Izmena ugovora br. @Model.Ugovor.UgovorID</h2>
+
+    <form asp-action="Izmeni" method="post">
+        @Html.AntiForgeryToken()
+
+        <input asp-for="Ugovor.UgovorID" type="hidden" />
+        <input asp-for="Ugovor.LjubimacID" type="hidden" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Datum prijema</label>
+            <input asp-for="Ugovor.DatumPrijema"
+                   type="date" class="form-control" />
+            <span asp-validation-for="Ugovor.DatumPrijema"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Datum preuzimanja</label>
+            <input asp-for="Ugovor.DatumPreuzimanja"
+                   type="date" class="form-control" />
+            <span asp-validation-for="Ugovor.DatumPreuzimanja"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tip smeštaja</label>
+            <select asp-for="Ugovor.TipSmestajaID"
+                    asp-items="Model.TipoviSmestaja"
+                    class="form-select">
+                <option value="">Izaberite tip smeštaja</option>
+            </select>
+            <span asp-validation-for="Ugovor.TipSmestajaID"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Zaposleni</label>
+            <select asp-for="Ugovor.KorisnikID"
+                    asp-items="Model.Korisnici"
+                    class="form-select">
+                <option value="">Izaberite zaposlenog</option>
+            </select>
+            <span asp-validation-for="Ugovor.KorisnikID"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Dodatne usluge</label>
+
+            @foreach (var usluga in Model.Usluge)
+            {
+                <div class="form-check">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="IzabraneUsluge"
+                           value="@usluga.Value"
+                           checked="@Model.IzabraneUsluge.Contains(
+                               int.Parse(usluga.Value))" />
+
+                    <label class="form-check-label">
+                        @usluga.Text
+                    </label>
+                </div>
+            }
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Sačuvaj izmene
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Odustani
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,414 @@
+﻿@model HotelLjubimci.Models.UgovorDetaljiViewModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Ugovor o smeštaju kućnog ljubimca";
+}
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="utf-8" />
+    <title>Ugovor br. @Model.Ugovor.UgovorID - Paw Stay</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Times New Roman", serif;
+            color: #000;
+            background: #fff;
+            margin: 0;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        .dokument {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .zaglavlje {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .naziv-hotela {
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .kontakt {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            font-size: 14px;
+        }
+
+        .kontakt-stavka {
+            flex: 1;
+            white-space: nowrap;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 22px;
+            margin: 32px 0 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .podaci td {
+            border: 1px solid #000;
+            padding: 8px 10px;
+            height: 31px;
+        }
+
+            .podaci td:first-child {
+                width: 38%;
+                font-weight: bold;
+            }
+
+        .sekcija {
+            margin-top: 30px;
+        }
+
+        .naslov-sekcije {
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .raspored {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+        }
+
+        .stavka {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 13px 0;
+            min-height: 23px;
+        }
+
+            .stavka .vrednost {
+                flex: 1;
+                border-bottom: 1px solid #000;
+                min-height: 20px;
+                text-align: center;
+            }
+
+        .usluge {
+            margin-top: 5px;
+        }
+
+            .usluge th,
+            .usluge td {
+                border: 1px solid #000;
+                padding: 6px 8px;
+                text-align: left;
+            }
+
+                .usluge th:last-child,
+                .usluge td:last-child {
+                    text-align: right;
+                }
+
+        .ukupno {
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+            margin-top: 25px;
+            padding: 20px 8px;
+            width: 100%;
+        }
+
+        .iznos-red {
+            display: flex;
+            gap: 20px;
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+            .iznos-red .vrednost {
+                min-width: 180px;
+                border-bottom: 1px solid #000;
+                text-align: right;
+            }
+
+        .za-placanje {
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .potpisi {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            margin-top: 35px;
+        }
+
+        .potpis {
+            margin-top: 15px;
+        }
+
+        .linija-potpisa {
+            border-bottom: 1px solid #000;
+            height: 35px;
+            margin-top: 12px;
+        }
+
+        .datum-potpisa {
+            margin-top: 15px;
+        }
+
+        .dugmad {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+            .dugmad button,
+            .dugmad a {
+                display: inline-block;
+                padding: 10px 18px;
+                margin: 5px;
+                border: none;
+                border-radius: 4px;
+                text-decoration: none;
+                cursor: pointer;
+                font-size: 14px;
+            }
+
+        .stampaj {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .nazad {
+            background: #6c757d;
+            color: white;
+        }
+
+        @@page {
+            size: A4;
+            margin: 15mm;
+        }
+
+        @@media print {
+            body {
+                padding: 0;
+                font-size: 12px;
+            }
+
+            .dokument {
+                max-width: none;
+            }
+
+            .dugmad {
+                display: none;
+            }
+
+            .naziv-hotela {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 19px;
+            }
+
+            .podaci td {
+                padding: 6px 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dokument">
+
+        <div class="zaglavlje">
+            <div class="naziv-hotela">
+                PET HOTEL „PAW STAY“
+            </div>
+
+            <div class="kontakt">
+                <div class="kontakt-stavka">
+                    Adresa: __________________
+                </div>
+                <div class="kontakt-stavka">
+                    Telefon: __________________
+                </div>
+                <div class="kontakt-stavka">
+                    Email: __________________
+                </div>
+            </div>
+        </div>
+
+        <h2>UGOVOR O SMEŠTAJU KUĆNOG LJUBIMCA</h2>
+
+        <table class="podaci">
+            <tr>
+                <td>ID ugovora</td>
+                <td>@Model.Ugovor.UgovorID</td>
+            </tr>
+            <tr>
+                <td>Datum prijema ljubimca</td>
+                <td>@Model.Ugovor.DatumPrijema.ToString("dd.MM.yyyy.")</td>
+            </tr>
+            <tr>
+                <td>Datum preuzimanja ljubimca</td>
+                <td>@Model.Ugovor.DatumPreuzimanja.ToString("dd.MM.yyyy.")</td>
+            </tr>
+            <tr>
+                <td>Vlasnik ljubimca</td>
+                <td>@Model.Vlasnik.Ime @Model.Vlasnik.Prezime</td>
+            </tr>
+            <tr>
+                <td>Kontakt vlasnika</td>
+                <td>@Model.Vlasnik.Telefon</td>
+            </tr>
+            <tr>
+                <td>Ime ljubimca</td>
+                <td>@Model.Ljubimac.Ime</td>
+            </tr>
+            <tr>
+                <td>Vrsta ljubimca</td>
+                <td>@Model.Ljubimac.Vrsta</td>
+            </tr>
+            <tr>
+                <td>Rasa</td>
+                <td>
+                    @(string.IsNullOrWhiteSpace(Model.Ljubimac.Rasa)
+                ? " " : Model.Ljubimac.Rasa)
+                </td>
+            </tr>
+            <tr>
+                <td>Starost ljubimca</td>
+                <td>
+                    @(Model.Ljubimac.StarostUMesecima.HasValue
+                        ? Model.Ljubimac.StarostUMesecima + " meseci"
+                        : " ")
+                </td>
+            </tr>
+            <tr>
+                <td>Posebne napomene o ishrani/zdravlju</td>
+                <td>@Model.Ljubimac.Napomena</td>
+            </tr>
+        </table>
+
+        <div class="sekcija">
+            <div class="naslov-sekcije">STAVKE USLUGE:</div>
+
+            <div class="raspored">
+                <div>
+                    <div class="stavka">
+                        <span>Tip smeštaja:</span>
+                        <span class="vrednost">@Model.TipSmestaja.Naziv</span>
+                    </div>
+
+                    <div class="stavka">
+                        <span>Broj dana:</span>
+                        <span class="vrednost">@Model.Ugovor.BrojDana</span>
+                    </div>
+
+                    <div class="stavka">
+                        <span>Cena po danu (RSD):</span>
+                        <span class="vrednost">
+                            @Model.Ugovor.CenaPoDanu.ToString("N2")
+                        </span>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="naslov-sekcije">Dodatne usluge:</div>
+
+                    @if (Model.Stavke.Any())
+                    {
+                        <table class="usluge">
+                            <thead>
+                                <tr>
+                                    <th>Naziv usluge</th>
+                                    <th>Iznos (RSD)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var stavka in Model.Stavke)
+                                {
+                                    <tr>
+                                        <td>@stavka.NazivUsluge</td>
+                                        <td>@stavka.IznosStavke.ToString("N2")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <p>Nema dodatnih usluga.</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="ukupno">
+            <div class="iznos-red">
+                <span>Ukupan iznos (RSD):</span>
+                <span class="vrednost">
+                    @Model.Ugovor.UkupanIznos.ToString("N2")
+                </span>
+            </div>
+
+            <div class="iznos-red">
+                <span>Popust (RSD):</span>
+                <span class="vrednost">
+                    @Model.Ugovor.IznosPopusta.ToString("N2")
+                </span>
+            </div>
+
+            <div class="iznos-red za-placanje">
+                <span>Iznos za plaćanje (RSD):</span>
+                <span class="vrednost">
+                    @Model.Ugovor.IznosZaPlacanje.ToString("N2")
+                </span>
+            </div>
+        </div>
+
+        <div class="potpisi">
+            <div>
+                <div class="potpis">Potpis vlasnika:</div>
+                <div class="linija-potpisa"></div>
+                <div class="datum-potpisa">Datum: __________________</div>
+            </div>
+
+            <div>
+                <div class="potpis">Potpis odgovornog lica:</div>
+                <div class="linija-potpisa"></div>
+                <div class="datum-potpisa">Datum: __________________</div>
+                <div style="margin-top:10px">
+                    Odgovorno lice: @Model.Korisnik.Ime @Model.Korisnik.Prezime
+                </div>
+            </div>
+        </div>
+
+        <div class="dugmad">
+            <button class="stampaj" onclick="window.print()">
+                Štampaj ugovor
+            </button>
+
+            <a class="nazad"
+               href="@Url.Action("Detalji", "Ugovor",
+                    new { id = Model.Ugovor.UgovorID })">
+                Nazad na detalje
+            </a>
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="HotelLjubimci.API/HotelLjubimci.API.csproj" />
+  <Project Path="HotelLjubimci.Podaci/HotelLjubimci.Podaci.csproj" />
+  <Project Path="HotelLjubimci.PoslovnaLogika/HotelLjubimci.PoslovnaLogika.csproj" />
+  <Project Path="HotelLjubimci/HotelLjubimci.csproj" />
+</Solution>

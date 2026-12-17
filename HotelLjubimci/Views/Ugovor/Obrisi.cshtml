@@ -1,0 +1,44 @@
+﻿@model HotelLjubimci.Podaci.KlasePodataka.Ugovor
+
+@{
+    ViewData["Title"] = "Brisanje ugovora";
+}
+
+<div class="container mt-4">
+    <div class="card border-danger">
+        <div class="card-header bg-danger text-white">
+            <h4>Potvrda brisanja ugovora</h4>
+        </div>
+
+        <div class="card-body">
+            <p>
+                Da li ste sigurni da želite da obrišete ugovor
+                broj <strong>@Model.UgovorID</strong>?
+            </p>
+
+            <p>
+                Ljubimac: <strong>@ViewBag.ImeLjubimca</strong>
+            </p>
+
+            <p class="text-danger">
+                Brisanjem ugovora brišu se i sve njegove stavke usluga.
+            </p>
+
+            <form asp-action="PotvrdiBrisanje" method="post">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="id"
+                       value="@Model.UgovorID" />
+
+                <button type="submit" class="btn btn-danger">
+                    Potvrdi brisanje
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Odustani
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

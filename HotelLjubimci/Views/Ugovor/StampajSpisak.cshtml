@@ -1,0 +1,154 @@
+﻿@model HotelLjubimci.Models.UgovorListaViewModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Spisak ugovora";
+}
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="utf-8" />
+    <title>Spisak ugovora - Paw Stay</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 25px;
+            color: #000;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        .period {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 7px;
+            text-align: left;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        .ukupno {
+            margin-top: 20px;
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .dugmad {
+            text-align: center;
+            margin: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        @@page {
+            size: A4 landscape;
+            margin: 12mm;
+        }
+
+        @@media print {
+            .dugmad {
+                display: none;
+            }
+
+            body {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>PET HOTEL „PAW STAY“</h1>
+    <h2>SPISAK UGOVORA O SMEŠTAJU</h2>
+
+    <div class="period">
+        @if (Model.DatumOd.HasValue || Model.DatumDo.HasValue)
+        {
+            <strong>Period prijema:</strong>
+
+            @(Model.DatumOd?.ToString("dd.MM.yyyy.") ?? "Od početka")
+            
+            @(Model.DatumDo?.ToString("dd.MM.yyyy.") ?? "Do danas")
+        }
+        else
+        {
+            <strong>Prikaz svih evidentiranih ugovora</strong>
+        }
+    </div>
+
+    @if (!Model.Ugovori.Any())
+    {
+        <p>Nema ugovora za izabrani period.</p>
+    }
+    else
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Broj ugovora</th>
+                    <th>Ljubimac</th>
+                    <th>Datum prijema</th>
+                    <th>Datum preuzimanja</th>
+                    <th>Broj dana</th>
+                    <th>Cena smeštaja</th>
+                    <th>Dodatne usluge</th>
+                    <th>Ukupan iznos</th>
+                    <th>Popust</th>
+                    <th>Za plaćanje</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var ugovor in Model.Ugovori)
+                {
+                    <tr>
+                        <td>@ugovor.UgovorID</td>
+                        <td>
+                            @(Model.ImenaLjubimaca.ContainsKey(ugovor.LjubimacID)
+                                ? Model.ImenaLjubimaca[ugovor.LjubimacID]
+                                : "Nepoznat")
+                        </td>
+                        <td>@ugovor.DatumPrijema.ToString("dd.MM.yyyy.")</td>
+                        <td>@ugovor.DatumPreuzimanja.ToString("dd.MM.yyyy.")</td>
+                        <td>@ugovor.BrojDana</td>
+                        <td>@ugovor.CenaSmestaja.ToString("N2")</td>
+                        <td>@ugovor.UkupnoDodatneUsluge.ToString("N2")</td>
+                        <td>@ugovor.UkupanIznos.ToString("N2")</td>
+                        <td>@ugovor.IznosPopusta.ToString("N2")</td>
+                        <td><strong>@ugovor.IznosZaPlacanje.ToString("N2") RSD</strong></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="ukupno">
+            Broj prikazanih ugovora: @Model.Ugovori.Count
+        </div>
+    }
+
+    <div class="dugmad">
+        <button onclick="window.print()">Štampaj spisak</button>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+﻿@model HotelLjubimci.Models.UgovorListaViewModel
+
+@{
+    ViewData["Title"] = "Ugovori";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Ugovori o smeštaju</h2>
+
+        <a asp-action="Dodaj" class="btn btn-primary">
+            + Novi ugovor
+        </a>
+    </div>
+
+    @if (TempData["Poruka"] != null)
+    {
+        <div class="alert alert-success">@TempData["Poruka"]</div>
+    }
+
+    @if (TempData["Greska"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Greska"]</div>
+    }
+
+    <form asp-action="Index" method="get" class="card card-body mb-3">
+        <h5>Filtriranje ugovora po datumu prijema</h5>
+
+        <div class="row">
+            <div class="col-md-4">
+                <label asp-for="DatumOd" class="form-label">Datum od</label>
+                <input asp-for="DatumOd" type="date" class="form-control" />
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="DatumDo" class="form-label">Datum do</label>
+                <input asp-for="DatumDo" type="date" class="form-control" />
+            </div>
+
+            <div class="col-md-4 d-flex align-items-end gap-2">
+                <button type="submit" class="btn btn-primary">
+                    Filtriraj
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Poništi filter
+                </a>
+
+                <button type="submit"
+                        formaction="@Url.Action("StampajSpisak", "Ugovor")"
+                        class="btn btn-outline-dark"
+                        formtarget="_blank">
+                    Štampaj spisak
+                </button>
+            </div>
+        </div>
+    </form>
+
+    @if (!Model.Ugovori.Any())
+    {
+        <div class="alert alert-info">
+            Nema ugovora za izabrani period.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Broj ugovora</th>
+                        <th>Ljubimac</th>
+                        <th>Datum prijema</th>
+                        <th>Datum preuzimanja</th>
+                        <th>Broj dana</th>
+                        <th>Cena smeštaja</th>
+                        <th>Dodatne usluge</th>
+                        <th>Popust</th>
+                        <th>Za plaćanje</th>
+                        <th>Akcije</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var ugovor in Model.Ugovori)
+                    {
+                        <tr>
+                            <td>@ugovor.UgovorID</td>
+                            <td>
+                                @(Model.ImenaLjubimaca.ContainsKey(ugovor.LjubimacID)
+                                    ? Model.ImenaLjubimaca[ugovor.LjubimacID]
+                                    : "Nepoznat")
+                            </td>
+                            <td>@ugovor.DatumPrijema.ToString("dd.MM.yyyy.")</td>
+                            <td>@ugovor.DatumPreuzimanja.ToString("dd.MM.yyyy.")</td>
+                            <td>@ugovor.BrojDana</td>
+                            <td>@ugovor.CenaSmestaja.ToString("N2") RSD</td>
+                            <td>@ugovor.UkupnoDodatneUsluge.ToString("N2") RSD</td>
+                            <td>@ugovor.IznosPopusta.ToString("N2") RSD</td>
+                            <td>
+                                <strong>
+                                    @ugovor.IznosZaPlacanje.ToString("N2") RSD
+                                </strong>
+                            </td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-1">
+
+                                    <a asp-action="Detalji"
+                                       asp-route-id="@ugovor.UgovorID"
+                                       class="btn btn-sm btn-info">
+                                        Detalji
+                                    </a>
+
+                                    <a asp-action="Izmeni"
+                                       asp-route-id="@ugovor.UgovorID"
+                                       class="btn btn-sm btn-warning">
+                                        Izmeni
+                                    </a>
+
+                                    <a asp-action="Stampaj"
+                                       asp-route-id="@ugovor.UgovorID"
+                                       target="_blank"
+                                       class="btn btn-sm btn-success">
+                                        Štampaj ugovor
+                                    </a>
+
+                                    <a asp-action="Obrisi"
+                                       asp-route-id="@ugovor.UgovorID"
+                                       class="btn btn-sm btn-danger">
+                                        Obriši
+                                    </a>
+
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

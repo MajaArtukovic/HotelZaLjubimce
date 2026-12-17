@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>16980ff7-da98-4c40-9d22-ec0c3b977311</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HotelLjubimci.Podaci\HotelLjubimci.Podaci.csproj" />
+    <ProjectReference Include="..\HotelLjubimci.PoslovnaLogika\HotelLjubimci.PoslovnaLogika.csproj" />
+  </ItemGroup>
+
+</Project>
+

@@ -1,0 +1,465 @@
+﻿@model HotelLjubimci.Models.UgovorViewModel
+
+@{
+    ViewData["Title"] = "Novi ugovor";
+}
+
+<div class="container mt-4 mb-5">
+    <h2 class="mb-4">Novi ugovor o čuvanju ljubimca</h2>
+
+    <form asp-action="Dodaj" method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">1. Podaci o ljubimcu</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="mb-3">
+                    <label asp-for="NacinUnosaLjubimca" class="form-label">
+                        Način unosa ljubimca
+                    </label>
+
+                    <select asp-for="NacinUnosaLjubimca"
+                            id="nacinUnosaLjubimca"
+                            class="form-select">
+                        <option value="Postojeci">Izbor postojećeg ljubimca</option>
+                        <option value="Novi">Unos novog ljubimca</option>
+                    </select>
+                </div>
+
+                <div id="postojeciLjubimac">
+                    <div class="mb-3">
+                        <label asp-for="Ugovor.LjubimacID" class="form-label">
+                            Izaberite ljubimca
+                        </label>
+
+                        <select asp-for="Ugovor.LjubimacID"
+                                asp-items="Model.Ljubimci"
+                                class="form-select">
+                            <option value="">-- Izaberite ljubimca --</option>
+                        </select>
+
+                        <span asp-validation-for="Ugovor.LjubimacID"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="alert alert-info">
+                        Vlasnik izabranog ljubimca automatski se preuzima iz baze.
+                        Nije potrebno ponovo birati vlasnika.
+                    </div>
+                </div>
+
+                <div id="noviLjubimac" style="display:none;">
+                    <div class="mb-3">
+                        <label asp-for="NoviLjubimac.Ime" class="form-label">
+                            Ime ljubimca
+                        </label>
+                        <input asp-for="NoviLjubimac.Ime" class="form-control" />
+                        <span asp-validation-for="NoviLjubimac.Ime"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="NoviLjubimac.Vrsta" class="form-label">
+                            Vrsta ljubimca
+                        </label>
+                        <input asp-for="NoviLjubimac.Vrsta"
+                               class="form-control"
+                               placeholder="Npr. pas, mačka..." />
+                        <span asp-validation-for="NoviLjubimac.Vrsta"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="NoviLjubimac.Rasa" class="form-label">
+                            Rasa
+                        </label>
+                        <input asp-for="NoviLjubimac.Rasa" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="NoviLjubimac.Pol" class="form-label">
+                            Pol
+                        </label>
+                        <select asp-for="NoviLjubimac.Pol" class="form-select">
+                            <option value="">-- Izaberite pol --</option>
+                            <option value="Mužjak">Mužjak</option>
+                            <option value="Ženka">Ženka</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="NoviLjubimac.StarostUMesecima"
+                               class="form-label">
+                            Starost u mesecima
+                        </label>
+                        <input asp-for="NoviLjubimac.StarostUMesecima"
+                               type="number"
+                               min="0"
+                               class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="NoviLjubimac.Napomena" class="form-label">
+                            Napomena
+                        </label>
+                        <textarea asp-for="NoviLjubimac.Napomena"
+                                  class="form-control"
+                                  rows="3"></textarea>
+                    </div>
+
+                    <hr />
+
+                    <h6 class="mb-3">Podaci o vlasniku ljubimca</h6>
+
+                    <div class="mb-3">
+                        <label asp-for="NacinUnosaVlasnika" class="form-label">
+                            Način unosa vlasnika
+                        </label>
+
+                        <select asp-for="NacinUnosaVlasnika"
+                                id="nacinUnosaVlasnika"
+                                class="form-select">
+                            <option value="Postojeci">Izbor postojećeg vlasnika</option>
+                            <option value="Novi">Unos novog vlasnika</option>
+                        </select>
+                    </div>
+
+                    <div id="postojeciVlasnik">
+                        <div class="mb-3">
+                            <label asp-for="IzabraniVlasnikID" class="form-label">
+                                Izaberite vlasnika
+                            </label>
+
+                            <select asp-for="IzabraniVlasnikID"
+                                    asp-items="Model.Vlasnici"
+                                    class="form-select">
+                                <option value="">-- Izaberite vlasnika --</option>
+                            </select>
+
+                            <span asp-validation-for="IzabraniVlasnikID"
+                                  class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div id="noviVlasnik" style="display:none;">
+                        <div class="mb-3">
+                            <label asp-for="NoviVlasnik.Ime" class="form-label">
+                                Ime vlasnika
+                            </label>
+                            <input asp-for="NoviVlasnik.Ime" class="form-control" />
+                            <span asp-validation-for="NoviVlasnik.Ime"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NoviVlasnik.Prezime" class="form-label">
+                                Prezime vlasnika
+                            </label>
+                            <input asp-for="NoviVlasnik.Prezime"
+                                   class="form-control" />
+                            <span asp-validation-for="NoviVlasnik.Prezime"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NoviVlasnik.Telefon" class="form-label">
+                                Telefon
+                            </label>
+                            <input asp-for="NoviVlasnik.Telefon"
+                                   class="form-control" />
+                            <span asp-validation-for="NoviVlasnik.Telefon"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NoviVlasnik.Email" class="form-label">
+                                E-mail
+                            </label>
+                            <input asp-for="NoviVlasnik.Email"
+                                   type="email"
+                                   class="form-control" />
+                            <span asp-validation-for="NoviVlasnik.Email"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NoviVlasnik.Adresa" class="form-label">
+                                Adresa
+                            </label>
+                            <input asp-for="NoviVlasnik.Adresa"
+                                   class="form-control" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">2. Podaci o smeštaju</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="mb-3">
+                    <label asp-for="Ugovor.TipSmestajaID" class="form-label">
+                        Tip smeštaja
+                    </label>
+
+                    <select asp-for="Ugovor.TipSmestajaID"
+                            asp-items="Model.TipoviSmestaja"
+                            class="form-select">
+                        <option value="">-- Izaberite tip smeštaja --</option>
+                    </select>
+
+                    <span asp-validation-for="Ugovor.TipSmestajaID"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Ugovor.DatumPrijema" class="form-label">
+                            Datum prijema
+                        </label>
+
+                        <input asp-for="Ugovor.DatumPrijema"
+                               type="date"
+                               class="form-control" />
+
+                        <span asp-validation-for="Ugovor.DatumPrijema"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Ugovor.DatumPreuzimanja"
+                               class="form-label">
+                            Datum preuzimanja
+                        </label>
+
+                        <input asp-for="Ugovor.DatumPreuzimanja"
+                               type="date"
+                               class="form-control" />
+
+                        <span asp-validation-for="Ugovor.DatumPreuzimanja"
+                              class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">3. Dodatne usluge</h5>
+            </div>
+
+            <div class="card-body">
+                <p class="text-muted">
+                    Izaberite dodatne usluge koje će biti uključene u ugovor.
+                </p>
+
+                @if (Model.Usluge != null && Model.Usluge.Any())
+                {
+                    @foreach (var usluga in Model.Usluge)
+                    {
+                        <div class="form-check mb-2">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   name="IzabraneUsluge"
+                                   value="@usluga.Value"
+                                   id="usluga_@usluga.Value"
+                                   checked="@(Model.IzabraneUsluge.Contains(
+                                       int.Parse(usluga.Value)))" />
+
+                            <label class="form-check-label"
+                                   for="usluga_@usluga.Value">
+                                @usluga.Text
+                            </label>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted">Trenutno nema dodatnih usluga.</p>
+                }
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">4. Zaposleni</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="mb-3">
+                    <label asp-for="Ugovor.KorisnikID" class="form-label">
+                        Ugovor sastavio/la
+                    </label>
+
+                    <select asp-for="Ugovor.KorisnikID"
+                            asp-items="Model.Korisnici"
+                            class="form-select">
+                        <option value="">-- Izaberite zaposlenog --</option>
+                    </select>
+
+                    <span asp-validation-for="Ugovor.KorisnikID"
+                          class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">
+                Sačuvaj ugovor
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Odustani
+            </a>
+        </div>
+    </form>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const elementLjubimca =
+                document.getElementById("nacinUnosaLjubimca");
+
+            const elementVlasnika =
+                document.getElementById("nacinUnosaVlasnika");
+
+            const elementPostojeciLjubimac =
+                document.getElementById("postojeciLjubimac");
+
+            const elementNoviLjubimac =
+                document.getElementById("noviLjubimac");
+
+            const elementPostojeciVlasnik =
+                document.getElementById("postojeciVlasnik");
+
+            const elementNoviVlasnik =
+                document.getElementById("noviVlasnik");
+
+            // Provera postojanja svih elemenata i njihovih tipova.
+            if (
+                !(elementLjubimca instanceof HTMLSelectElement) ||
+                !(elementVlasnika instanceof HTMLSelectElement) ||
+                !(elementPostojeciLjubimac instanceof HTMLElement) ||
+                !(elementNoviLjubimac instanceof HTMLElement) ||
+                !(elementPostojeciVlasnik instanceof HTMLElement) ||
+                !(elementNoviVlasnik instanceof HTMLElement)
+            ) {
+                return;
+            }
+
+            // Čuvamo proverene elemente.
+            const nacinLjubimca = elementLjubimca;
+            const nacinVlasnika = elementVlasnika;
+            const postojeciLjubimac = elementPostojeciLjubimac;
+            const noviLjubimac = elementNoviLjubimac;
+            const postojeciVlasnik = elementPostojeciVlasnik;
+            const noviVlasnik = elementNoviVlasnik;
+
+            function prikaziLjubimca() {
+                const novi = nacinLjubimca.value === "Novi";
+
+                postojeciLjubimac.style.display =
+                    novi ? "none" : "block";
+
+                noviLjubimac.style.display =
+                    novi ? "block" : "none";
+
+                prikaziVlasnika();
+            }
+
+            function prikaziVlasnika() {
+                const prikazi = nacinLjubimca.value === "Novi";
+                const novi = nacinVlasnika.value === "Novi";
+
+                postojeciVlasnik.style.display =
+                    prikazi && !novi ? "block" : "none";
+
+                noviVlasnik.style.display =
+                    prikazi && novi ? "block" : "none";
+            }
+
+            nacinLjubimca.addEventListener("change", prikaziLjubimca);
+            nacinVlasnika.addEventListener("change", prikaziVlasnika);
+
+            prikaziLjubimca();
+        });
+
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const telefon = document.getElementById("NoviVlasnik_Telefon");
+            const email = document.getElementById("NoviVlasnik_Email");
+
+            const datumPrijema =
+                document.getElementById("Ugovor_DatumPrijema");
+
+            const datumPreuzimanja =
+                document.getElementById("Ugovor_DatumPreuzimanja");
+
+            const obrazacTelefona =
+                /^\+?[0-9\s\-\/()]{6,20}$/;
+
+            const obrazacEmaila =
+                /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+
+            const forma = document.querySelector("form");
+
+            if (!forma) return;
+
+            forma.addEventListener("submit", function (event) {
+
+                let ispravno = true;
+                const poruke = [];
+
+                if (telefon instanceof HTMLInputElement &&
+                    telefon.value.trim() !== "" &&
+                    !obrazacTelefona.test(telefon.value.trim())) {
+
+                    poruke.push("Unesite ispravan broj telefona.");
+                    ispravno = false;
+                }
+
+                if (email instanceof HTMLInputElement &&
+                    email.value.trim() !== "" &&
+                    !obrazacEmaila.test(email.value.trim())) {
+
+                    poruke.push("Unesite ispravnu e-mail adresu.");
+                    ispravno = false;
+                }
+
+                if (datumPrijema instanceof HTMLInputElement &&
+                    datumPreuzimanja instanceof HTMLInputElement &&
+                    datumPrijema.value &&
+                    datumPreuzimanja.value &&
+                    datumPreuzimanja.value <= datumPrijema.value) {
+
+                    poruke.push(
+                        "Datum preuzimanja mora biti nakon datuma prijema.");
+
+                    ispravno = false;
+                }
+
+                if (!ispravno) {
+                    event.preventDefault();
+                    alert(poruke.join("\n"));
+                }
+            });
+        });
+    </script>
+}

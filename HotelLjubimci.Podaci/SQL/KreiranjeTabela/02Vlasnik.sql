@@ -1,0 +1,14 @@
+
+USE HotelLjubimciDB;
+GO
+
+CREATE TABLE Vlasnik
+(
+    VlasnikID INT IDENTITY(1,1) PRIMARY KEY,
+    Ime NVARCHAR(50) NOT NULL,
+    Prezime NVARCHAR(50) NOT NULL,
+    Telefon NVARCHAR(30) NOT NULL,
+    Email NVARCHAR(100),
+    Adresa NVARCHAR(150)
+);
+GO
