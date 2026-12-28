@@ -161,7 +161,7 @@ namespace HotelLjubimci.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Izmeni(UgovorViewModel model)
         {
-            // Polja za unos novog ljubimca i vlasnika ne koriste se pri izmeni.
+         
             ModelState.Remove("NoviLjubimac.Ime");
             ModelState.Remove("NoviLjubimac.Vrsta");
             ModelState.Remove("NoviLjubimac.Rasa");
@@ -199,17 +199,12 @@ namespace HotelLjubimci.Controllers
                     "Izaberite tip smeštaja.");
             }
 
-            // Ako se koristi postojeći ljubimac,
-            // podaci za unos novog ljubimca nisu obavezni.
             if (model.NacinUnosaLjubimca == "Postojeci")
             {
                 ModelState.Remove("NoviLjubimac.Ime");
                 ModelState.Remove("NoviLjubimac.Vrsta");
                 ModelState.Remove("NoviLjubimac.StarostUMesecima");
             }
-
-            // Ako se koristi postojeći vlasnik,
-            // podaci za novog vlasnika nisu obavezni.
 
             if (model.NacinUnosaVlasnika == "Postojeci")
             {
@@ -227,14 +222,12 @@ namespace HotelLjubimci.Controllers
 
             try
             {
-                // Proveravamo da ugovor zaista postoji.
                 var postojeciUgovor =
                     _ugovorPodaci.UcitajPoID(model.Ugovor.UgovorID);
 
                 if (postojeciUgovor == null)
                     return NotFound();
 
-                // Ljubimac se ne menja prilikom izmene ugovora.
                 model.Ugovor.LjubimacID =
                     postojeciUgovor.LjubimacID;
 
@@ -450,7 +443,6 @@ namespace HotelLjubimci.Controllers
                         ModelState.Remove("IzabraniVlasnikID");
                     }
                 }
-
 
                 // Provera datuma boravka.
                 if (model.Ugovor.DatumPrijema == default)

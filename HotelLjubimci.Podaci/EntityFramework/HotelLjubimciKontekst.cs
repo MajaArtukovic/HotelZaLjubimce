@@ -55,42 +55,36 @@ namespace HotelLjubimci.Podaci.EntityFramework
             modelBuilder.Entity<Usluga>().HasKey(x => x.UslugaID);
             modelBuilder.Entity<StavkaUgovora>().HasKey(x => x.StavkaUgovoraID);
 
-            // Vlasnik 1:N Ljubimac
             modelBuilder.Entity<Ljubimac>()
                 .HasOne(x => x.Vlasnik)
                 .WithMany(x => x.Ljubimci)
                 .HasForeignKey(x => x.VlasnikID)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            // Ljubimac 1:N Ugovor
             modelBuilder.Entity<Ugovor>()
                 .HasOne(x => x.Ljubimac)
                 .WithMany(x => x.Ugovori)
                 .HasForeignKey(x => x.LjubimacID)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            // TipSmestaja 1:N Ugovor
             modelBuilder.Entity<Ugovor>()
                 .HasOne(x => x.TipSmestaja)
                 .WithMany(x => x.Ugovori)
                 .HasForeignKey(x => x.TipSmestajaID)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            // Korisnik 1:N Ugovor
             modelBuilder.Entity<Ugovor>()
                 .HasOne(x => x.Korisnik)
                 .WithMany(x => x.Ugovori)
                 .HasForeignKey(x => x.KorisnikID)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            // Ugovor 1:N StavkaUgovora
             modelBuilder.Entity<StavkaUgovora>()
                 .HasOne(x => x.Ugovor)
                 .WithMany(x => x.StavkeUgovora)
                 .HasForeignKey(x => x.UgovorID)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            // Usluga 1:N StavkaUgovora
             modelBuilder.Entity<StavkaUgovora>()
                 .HasOne(x => x.Usluga)
                 .WithMany(x => x.StavkeUgovora)

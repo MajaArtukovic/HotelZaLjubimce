@@ -146,7 +146,7 @@ namespace HotelLjubimci.Controllers
             NoStore = true)]
         public IActionResult Error()
         {
-            return View(new ErrorViewModel
+            return View(new GreskaViewModel
             {
                 RequestId = Activity.Current?.Id ??
                             HttpContext.TraceIdentifier

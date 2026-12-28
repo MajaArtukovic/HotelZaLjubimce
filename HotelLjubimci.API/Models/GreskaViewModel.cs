@@ -1,6 +1,6 @@
-namespace HotelLjubimci.Models
+namespace HotelLjubimci.API.Models
 {
-    public class ErrorViewModel
+    public class GreskaViewModel
     {
         public string? RequestId { get; set; }
 
